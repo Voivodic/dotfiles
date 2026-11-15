@@ -1,4 +1,5 @@
 nix/flake.lock
+nix/nix.conf
 nvim/lazy-lock.json
 nushell/history.txt
 hyprland/hypr/wallpapers/wallpaper.jpg
