@@ -176,7 +176,6 @@ elif [ "$ENV_TYPE" = "termux" ]; then
 
     # Create the symbolic links with the configurations
     echo -e "Creating symbolic links...\n"
-    ln -sf $PWD/termux /data/data/com.termux/files/home/.termux
     ln -sf $PWD/starship/starship.toml $HOME/.config
     ln -sf $PWD/tmux/tmux.conf $HOME/.tmux.conf
     ln -sf $PWD/bash/bashrc_termux $HOME/.bashrc  
@@ -186,8 +185,12 @@ elif [ "$ENV_TYPE" = "termux" ]; then
         ln -s $PWD/$dir $HOME/.config
     done
 
+    # Create the correct termux configuration
+    mkdir /data/data/com.termux/files/home/.termux
+    cp $PWD/termux/* /data/data/com.termux/files/home/.termux/
+
     # Create the correct nix.conf file
-    cp $HOME/.config/nix/nix_termux.conf $HOME/.config/nix/nix.conf
+    cp $HOME/.config/nix_linux.conf $HOME/.config/nix.conf
 
     # Create the secrets files
     touch $HOME/.config/nushell/secrets.nu
