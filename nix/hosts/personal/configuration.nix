@@ -301,7 +301,7 @@
         glfw
 
         # Lllama.cpp for local LLMs
-        (llama-cpp.override { cudaSupport = true; })
+        # (llama-cpp.override { cudaSupport = true; })
     ];
 
     # Set the fonts
