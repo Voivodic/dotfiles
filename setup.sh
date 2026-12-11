@@ -45,13 +45,16 @@ if [ "$ENV_TYPE" = "personal" ]; then
     echo -e "Creating symbolic links...\n"
     ln -sf $PWD/starship/starship.toml $HOME/.config
     ln -sf $PWD/tmux/tmux.conf $HOME/.tmux.conf
-    ln -sf $PWD/bashrc $HOME/.bashrc  
-    ln -sf $PWD/profile $HOME/.profile
+    ln -sf $PWD/bash/bashrc $HOME/.bashrc  
+    ln -sf $PWD/bash/profile $HOME/.profile
     ln -sf $PWD/ssh/config $HOME/.ssh
     ln -sf $PWD/agents/gemini/settings.json $HOME/.gemini/settings.json
     for dir in nushell nvim nix ghostty hyprland/hypr hyprland/swaync themes hyprland/wal hyprland/waybar hyprland/waypaper hyprland/wlogout hyprland/wofi zed agents/opencode; do
         ln -s $PWD/$dir $HOME/.config
     done
+
+    # Create the correct nix.conf file
+    cp $HOME/.config/nix_linux.conf $HOME/.config/nix.conf
 
     # Create the secrets files
     touch $HOME/.config/nushell/secrets.nu
@@ -122,12 +125,15 @@ elif [ "$ENV_TYPE" = "vps" ]; then
     echo -e "Creating symbolic links...\n"
     ln -sf $PWD/starship/starship.toml $HOME/.config
     ln -sf $PWD/tmux/tmux.conf $HOME/.tmux.conf
-    ln -sf $PWD/bashrc $HOME/.bashrc  
-    ln -sf $PWD/profile $HOME/.profile
+    ln -sf $PWD/bash/bashrc $HOME/.bashrc  
+    ln -sf $PWD/bash/profile $HOME/.profile
     ln -sf $PWD/ssh/config $HOME/.ssh 
     for dir in nushell nvim nix; do
         ln -s $PWD/$dir $HOME/.config
     done
+
+    # Create the correct nix.conf file
+    cp $HOME/.config/nix_linux.conf $HOME/.config/nix.conf
 
     # Create the secrets files
     touch $HOME/.config/nushell/secrets.nu
@@ -166,19 +172,25 @@ elif [ "$ENV_TYPE" = "termux" ]; then
     for dir in nushell nix nvim opencode; do
         rm -rf $HOME/.config/$dir
     done
+    rm -rf /data/data/com.termux/files/home/.termux
 
     # Create the symbolic links with the configurations
     echo -e "Creating symbolic links...\n"
-    ln -sf $PWD/termux/ /data/data/com.termux/files/home/.termux
     ln -sf $PWD/starship/starship.toml $HOME/.config
     ln -sf $PWD/tmux/tmux.conf $HOME/.tmux.conf
-    ln -sf $PWD/bashrc $HOME/.bashrc  
-    ln -sf $PWD/profile $HOME/.profile
+    ln -sf $PWD/bash/bashrc_termux $HOME/.bashrc  
+    ln -sf $PWD/bash/profile $HOME/.profile
     ln -sf $PWD/ssh/config $HOME/.ssh 
-    ln -sf $PWD/agents/opencode $HOME/.config
-    ln -sf $PWD/nvim $HOME/.config
-    ln -sf $PWD/nix $HOME/.config
-    ln -sf $PWD/nushell $HOME/.config
+    for dir in nushell nvim nix; do
+        ln -s $PWD/$dir $HOME/.config
+    done
+
+    # Create the correct termux configuration
+    mkdir /data/data/com.termux/files/home/.termux
+    cp $PWD/termux/* /data/data/com.termux/files/home/.termux/
+
+    # Create the correct nix.conf file
+    cp $HOME/.config/nix_linux.conf $HOME/.config/nix.conf
 
     # Create the secrets files
     touch $HOME/.config/nushell/secrets.nu
