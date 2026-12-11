@@ -46,8 +46,9 @@
         gcc
         zig
         go
-        rustup
+        # rustup
         rustc
+        cargo
         nodejs
         bun
 
