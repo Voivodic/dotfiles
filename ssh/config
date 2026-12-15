@@ -16,3 +16,7 @@ Host oracle
 Host laptop
     HostName 100.116.63.123
     User voivodic
+
+Host yoga
+    HostName 100.88.16.61
+    User voivodic
