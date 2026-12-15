@@ -73,6 +73,9 @@
     programs.nushell = {
         enable = true;
         loadSessionVariables = true;
+        extraEnv = ''
+            ${pkgs.zoxide}/bin/zoxide init nushell | save -f ~/.zoxide.nu   
+        '';
     };
 
     # Set some aliases for git
