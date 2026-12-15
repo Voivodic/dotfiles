@@ -20,16 +20,16 @@
             username = "voivodic";
 
             # Shared helper for NixOS (x86_64)
-            mkNixos = nixpkgs.lib.nixosSystem {
+            mkNixos = hostName: nixpkgs.lib.nixosSystem {
                 system = "x86_64-linux";
                 specialArgs = { inherit inputs username; };
                 modules = [
-                    ./configuration.nix
+                    ./hosts/${hostName}/configuration.nix
                     home-manager.nixosModules.home-manager
                     {
                         home-manager.useGlobalPkgs = true;
                         home-manager.useUserPackages = true;
-                        home-manager.users.${username} = ./home.nix;
+                        home-manager.users.${username} = ./hosts/${hostName}/home.nix;
                         home-manager.extraSpecialArgs = { inherit inputs username; };
                     }
                     lanzaboote.nixosModules.lanzaboote
@@ -37,17 +37,17 @@
             };
 
             # Shared helper for home-manager (x86_64)
-            mkHome_x86_64 = home-manager.lib.homeManagerConfiguration {
+            mkHome_x86_64 = hostName: home-manager.lib.homeManagerConfiguration {
                 pkgs = nixpkgs.legacyPackages."x86_64-linux";
                 extraSpecialArgs = { inherit inputs username; };
-                modules = [ ./home.nix ];
+                modules = [ ./hosts/${hostName}/home.nix ];
             };
 
             # Shared helper for home-manager (aarch64)
-            mkHome_aarch64 = home-manager.lib.homeManagerConfiguration {
+            mkHome_aarch64 = hostName: home-manager.lib.homeManagerConfiguration {
                 pkgs = nixpkgs.legacyPackages."aarch64-linux";
                 extraSpecialArgs = { inherit inputs username; };
-                modules = [ ./home.nix ];
+                modules = [ ./hosts/${hostName}/home.nix ];
             };
         in {
             # Configure NixOs hosts
