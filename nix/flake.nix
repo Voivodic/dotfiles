@@ -55,14 +55,13 @@
             nixosConfigurations = {
                 personal = mkNixos "personal";
                 vps-nixos = mkNixos "vps-nixos";
-                vps = mkNixos "vps";
-                termux = mkNixos "termux";
             };
 
             # Standalone Home Manager for portability
             # Usage: home-manager switch --flake .#hostName
             homeConfigurations = {
                 personal = mkHome_x86_64 "personal";
+                vps-nixos = mkHome_x86_64 "vps-nixos";
                 vps = mkHome_x86_64 "vps";
                 termux = mkHome_aarch64 "termux";
             };
