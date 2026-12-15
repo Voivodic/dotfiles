@@ -163,6 +163,9 @@
     hardware.bluetooth.powerOnBoot = true; 
     services.blueman.enable = true;
 
+    # For the laptop's mic
+    hardware.enableRedistributableFirmware = true;
+
     # Allow unfree packages
     nixpkgs.config.allowUnfree = true;
 
@@ -302,6 +305,9 @@
 
         # Lllama.cpp for local LLMs
         # (llama-cpp.override { cudaSupport = true; })
+
+        # CLI to download local LLM from hugging face
+        huggingface-cli
     ];
 
     # Set the fonts
