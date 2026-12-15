@@ -1,4 +1,3 @@
-nix/flake.lock
 nix/nix.conf
 nvim/lazy-lock.json
 nushell/history.txt
