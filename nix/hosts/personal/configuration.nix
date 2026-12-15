@@ -226,6 +226,7 @@
 
         # Keyboard shortcuts
         wtype
+        wl-clipboard
 
         # Status bar
         waybar
