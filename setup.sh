@@ -54,7 +54,7 @@ if [ "$ENV_TYPE" = "personal" ]; then
     done
 
     # Create the correct nix.conf file
-    cp $HOME/.config/nix_linux.conf $HOME/.config/nix.conf
+    cp $HOME/.config/nix/nix_linux.conf $HOME/.config/nix/nix.conf
 
     # Create the secrets files
     touch $HOME/.config/nushell/secrets.nu
@@ -133,7 +133,7 @@ elif [ "$ENV_TYPE" = "vps" ]; then
     done
 
     # Create the correct nix.conf file
-    cp $HOME/.config/nix_linux.conf $HOME/.config/nix.conf
+    cp $HOME/.config/nix/nix_linux.conf $HOME/.config/nix/nix.conf
 
     # Create the secrets files
     touch $HOME/.config/nushell/secrets.nu
