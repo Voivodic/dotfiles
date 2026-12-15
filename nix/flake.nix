@@ -54,6 +54,7 @@
             # Usage: nixos-rebuild switch --flake .#hostName
             nixosConfigurations = {
                 personal = mkNixos "personal";
+                vps-nixos = mkNixos "vps-nixos";
                 vps = mkNixos "vps";
                 termux = mkNixos "termux";
             };
