@@ -24,6 +24,7 @@
 
         # LLM in terminal
         antigravity-cli
+        antigravity-hub
         opencode
         pi-coding-agent
 
