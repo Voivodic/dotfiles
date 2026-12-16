@@ -8,6 +8,12 @@
     home.username = username;
     home.homeDirectory = "/home/${username}";
 
+    # Git identity
+    programs.git.settings = {
+        user.name = "Voivodic";
+        user.email = "rodrigo.voivodic@gmail.com";
+    };
+
     # List of pacckges for this system
     home.packages = with pkgs; [
         # Install latex

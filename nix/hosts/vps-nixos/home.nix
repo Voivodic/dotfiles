@@ -8,7 +8,13 @@
     home.username = username;
     home.homeDirectory = "/home/${username}";
 
-    # List of packages for this system
+    # Git identity
+    programs.git.settings = {
+        user.name = "Voivodic";
+        user.email = "rodrigo.voivodic@gmail.com";
+    };
+
+    # List of packages for this user
     home.packages = with pkgs; [
         # LLM in terminal
         antigravity-cli

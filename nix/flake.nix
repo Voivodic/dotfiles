@@ -20,7 +20,7 @@
             username = "voivodic";
 
             # Shared helper for NixOS (x86_64)
-            mkNixos = hostName: nixpkgs.lib.nixosSystem {
+            mkNixos = hostName: homeUsers: nixpkgs.lib.nixosSystem {
                 system = "x86_64-linux";
                 specialArgs = { inherit inputs username; };
                 modules = [
@@ -29,7 +29,7 @@
                     {
                         home-manager.useGlobalPkgs = true;
                         home-manager.useUserPackages = true;
-                        home-manager.users.${username} = ./hosts/${hostName}/home.nix;
+                        home-manager.users = homeUsers;
                         home-manager.extraSpecialArgs = { inherit inputs username; };
                     }
                     lanzaboote.nixosModules.lanzaboote
@@ -53,8 +53,14 @@
             # Configure NixOs hosts
             # Usage: nixos-rebuild switch --flake .#hostName
             nixosConfigurations = {
-                personal = mkNixos "personal";
-                vps-nixos = mkNixos "vps-nixos";
+                # Maps HM user name -> that user's home-manager module
+                personal = mkNixos "personal" {
+                    voivodic = ./hosts/personal/home.nix;
+                };
+                vps-nixos = mkNixos "vps-nixos" {
+                    voivodic = ./hosts/vps-nixos/home.nix;
+                    rodrigues = ./hosts/vps-nixos/rodrigues.nix;
+                };
             };
 
             # Standalone Home Manager for portability

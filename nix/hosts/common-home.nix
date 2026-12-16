@@ -83,8 +83,7 @@
         enable = true;
 
         settings = {
-            user.name = "Voivodic";
-            user.email = "rodrigo.voivodic@gmail.com";
+            # Git identity is set per user in each host's home configuration.
             init.defaultBranch = "main";
             alias = {
                 co = "checkout";

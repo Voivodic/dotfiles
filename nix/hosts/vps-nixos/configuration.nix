@@ -22,7 +22,7 @@
         cores = 8;
         experimental-features = [ "nix-command" "flakes" ];
         auto-optimise-store = true;
-        trusted-users = [ "root" "voivodic" ];
+        trusted-users = [ "root" "voivodic" "rodrigues" ];
     };
 
     # Bootloader (plain systemd-boot, no secure boot on this machine)
@@ -74,6 +74,13 @@
         # The shell is now managed by Home Manager, but it's good to have a fallback.
         shell = pkgs.nushell;
         # REMOVED: The entire 'packages' list has been moved to home.nix
+    };
+
+    users.users.rodrigues = {
+        isNormalUser = true;
+        description = "Rodrigues";
+        extraGroups = [ "networkmanager" "wheel" "docker" ];
+        shell = pkgs.nushell;
     };
 
     # List of SYSTEM WIDE packages.
