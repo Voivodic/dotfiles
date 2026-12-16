@@ -131,10 +131,6 @@ elif [ "$ENV_TYPE" = "vps-nixos" ]; then
         (cd "$TPM_DIR" && git pull)
     fi
 
-    # Install/update tmux plugins
-    echo -e "Installing/updating tmux plugins...\n"
-    . "$TPM_DIR/scripts/install_plugins.sh"
-
     # Configure the user "rodrigues"
     # NOTE: this must run AFTER the nixos-rebuild above, since that is what creates her user.
     # nix.conf and secrets.nu are shared repo files (the config dirs are symlinked to the
@@ -184,6 +180,10 @@ elif [ "$ENV_TYPE" = "vps-nixos" ]; then
     else
         echo -e "User rodrigues does not exist! Did the nixos-rebuild succeed? Skipping her configuration.\n"
     fi
+
+    # Install/update tmux plugins
+    echo -e "Installing/updating tmux plugins...\n"
+    # . "$TPM_DIR/scripts/install_plugins.sh"
 
     echo -e "Setup complete!\n"
 
