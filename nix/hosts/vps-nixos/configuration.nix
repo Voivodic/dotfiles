@@ -73,6 +73,9 @@
         extraGroups = [ "networkmanager" "wheel" "docker" ];
         # The shell is now managed by Home Manager, but it's good to have a fallback.
         shell = pkgs.nushell;
+        # Allow rodrigues to traverse the home directory (the dotfiles repo lives here,
+        # and her config symlinks point into it).
+        homeMode = "755";
         # REMOVED: The entire 'packages' list has been moved to home.nix
     };
 
